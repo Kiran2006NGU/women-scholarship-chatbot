@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- ✅ Fix 1: Add viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Women Scholarship Chatbot</title>
+
+    <!-- ✅ Fix 2: External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h2>Women Scholarship Chatbot 🇮🇳</h2>
+
+    <div id="chatbox"></div>
+
+    <input 
+        type="text" 
+        id="userInput" 
+        placeholder="Ask about scholarships..."
+        aria-label="Chat input"
+    />
+    
+    <button onclick="sendMessage()">Send</button>
+
+    <script>
+        async function sendMessage() {
+            const input = document.getElementById("userInput");
+            const chatbox = document.getElementById("chatbox");
+
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            chatbox.innerHTML += `<p><b>You:</b> ${message}</p>`;
+
+            const response = await fetch("http://127.0.0.1:8000/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ message: message })
+            });
+
+            const data = await response.json();
+
+            chatbox.innerHTML += `<p><b>Bot:</b> ${data.response}</p>`;
+
+            input.value = "";
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+    </script>
+</body>
+</html>
